@@ -30,20 +30,22 @@ public class EchoServer {
         }
 
         // TODO#1-1: 소켓에서 InputStream/OutputStream을 얻어내 수신 및 송신에 적용합니다
-        try (Scanner socketIn = null;
-                PrintStream socketOut = null) {
+        try (Scanner socketIn = new Scanner(socket.getInputStream());
+                PrintStream socketOut = new PrintStream(socket.getOutputStream(), true)) {
+            // 이렇게 적어야 println쓰는 순간 데이터 상대방에게 바로 날라감
 
             while (!Thread.currentThread().isInterrupted()) {
                 System.out.println("메시지를 기다립니다.");
                 // TODO#1-2: nextLine을 이용해 문자열을 받습니다.
-                String line = null;
+                String line = socketIn.nextLine();
                 if (line.isEmpty()) {
                     System.out.println("빈 메시지를 받았습니다. 연결을 끊습니다.");
                     break;
                 }
                 System.out.print("메시지를 받았습니다: ");
-                System.out.println(line);
+                System.out.println(line); // 서버 관리자가 이런 데이터 들어왔다 기록 남기는 용도 클라이언트는 내용 알 수 없음
                 // TODO#1-3: 받은 문자열은 돌려 보냅니다.
+                socketOut.println(line); // 클라이언트에게 답장 보내는 용도
                 System.out.println("메시지를 보냈습니다.");
             }
 
@@ -59,11 +61,11 @@ public class EchoServer {
         int port = 12345;
 
         // TODO#1-4: 서버 소켓을 생성합니다.
-        try (ServerSocket serverSocket = null) {
+        try (ServerSocket serverSocket = new ServerSocket(port)) {
             System.out.println("소켓을 생성하였습니다. 클라이언트 연결을 기다립니다.");
             // TODO#1-5: 서버 소켓 객체의 accept() 메소드를 이용해 접속을 기다리며, 클라이언트 접속시 반환되는 소켓을 이용합니다.
-            try (Socket socket = null) {
-                System.out.printf("클라이언트가 연결되었습니다.%n", socket.getInetAddress().getHostAddress(), socket.getPort());
+            try (Socket socket = serverSocket.accept()) {
+                System.out.printf("클라이언트가 연결되었습니다. IP: %s, Port: %d%n", socket.getInetAddress().getHostAddress(), socket.getPort());
                 echoHandler(socket);
             }
         } catch (IOException e) {
