@@ -63,9 +63,9 @@ public class MessageClient implements Runnable {
            - 사용자의 입력을 standard / io를 통해서 받기  위해서 BufferedReader stdIn 를 초기화 하세요(System.in를 사용 하세요)
         */
         try(
-                PrintWriter out = new PrintWriter(clientSocket.getOutputStream(),true);
-                BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));
+                PrintWriter out = new PrintWriter(clientSocket.getOutputStream(),true); // 데이터 전송
+                BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream())); // 데이터 수신
+                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in)); // 입력
         ){
 
             System.out.print("send-message:");
@@ -74,9 +74,9 @@ public class MessageClient implements Runnable {
             /*TODO#2-6 while 조건을 수정하세요
                 - stdIn.readLine()  : 사용자로 부터 입력받은 값이 null 아니라면 입력받은 userMessage를 PrintWriter out을 이용해서 서버로 전송 합니다.
              */
-            while ((userMessage = stdIn.readLine())!=null){
-                out.println(userMessage);
-                System.out.println(String.format("[clinet]recv-message:%s",clientIn.readLine()));
+            while ((userMessage = stdIn.readLine())!=null){ // 입력할 때까지 대기
+                out.println(userMessage); // 입력 서버로 전송
+                System.out.println(String.format("[clinet]recv-message:%s",clientIn.readLine())); // 서버가 답장 줄 때까지 대기
                 System.out.print("send-message:");
             }
 
