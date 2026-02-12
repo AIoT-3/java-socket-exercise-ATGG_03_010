@@ -33,20 +33,23 @@ public class MessageClient implements Runnable {
 
     public MessageClient() {
         // TODO#2-1 기본 생성자를 초기화 합니다.
-        this(null, 0);
+        this(DEFAULT_SERVER_ADDRESS, DEFAULT_PORT);
     }
-
+    // 주소 받아서 연결 시도
     public MessageClient(String serverAddress, int serverPort) {
         // TODO#2-2 (serverAddress null or "") or serverPort <=0
         // IllegalArgumentException 발생 합니다.
-
+        if(StringUtils.isEmpty(serverAddress) || serverPort <= 0){ // null과 "" 한번에 확인하고 싶을 때 StringUtils 사용
+            throw new IllegalArgumentException();
+        }
         // TODO#2-3 serverAddress, serverProt를 초기화 합니다.
-        this.serverAddress = null;
-        this.serverPort = 0;
+        this.serverAddress = serverAddress;
+        this.serverPort = serverPort;
 
         try {
             // TODO#2-4 (serverAddress, serverProt)를 이용해서 cleintSocket을 생성 합니다.
-            clientSocket = null;
+            // 서버에게 신호 보내서 serverSocket.accept() 상태라면 연결 성공해서 말하기 듣기 가능해짐
+            clientSocket = new Socket(serverAddress, serverPort);
         } catch (Exception e) {
             log.debug("create client socket error : {}", e.getMessage(), e);
             throw new RuntimeException(e);
@@ -65,10 +68,12 @@ public class MessageClient implements Runnable {
          * 하세요(System.in를 사용 하세요)
          */
         try (
-                PrintWriter clientOut = null;
-                BufferedReader clientIn = null;
-                BufferedReader stdIn = null;) {
-
+                PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream(), true); // 서버에 말 전달
+                // 내 컴퓨터에서 서버로 데이터를 보내는 통로
+                BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream())); // 서버 말 듣기
+                // 서버에서 내 컴퓨터로 데이터 받는 통로
+                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));) { // 터미널에 치는 글자 읽기
+                // 키보드랑 연결
             System.out.print("send-message:");
             String userMessage = null;
 
@@ -77,9 +82,9 @@ public class MessageClient implements Runnable {
              * - stdIn.readLine() : 사용자로 부터 입력받은 값이 null 아니라면 입력받은 userMessage를
              * clientOut을 이용해서 서버로 전송 합니다.
              */
-            while (true) {
-
-                System.out.println(String.format("[client]recv-message:%s", clientIn.readLine()));
+            while ((userMessage = stdIn.readLine()) != null) { // 사용자가 엔터 칠때까지 대기
+                clientOut.println(userMessage); // 내가 쓴 말 서버로 전송
+                System.out.println(String.format("[client]recv-message:%s", clientIn.readLine())); // 서버가 답장 줄 때까지 대기하다가 답장 오면 화면에 출력
                 System.out.print("send-message:");
             }
 
@@ -89,10 +94,16 @@ public class MessageClient implements Runnable {
             if (e instanceof InterruptedIOException) {
                 log.debug("exit!");
             }
-        } finally {
+        } finally { // close()를 통해 확실히 종료
             // TODO#2-7 client가 종료되면 cleintSocket이 null 아니라면 clientSocket의 close() method를
             // 호출해서 정상 종료 합니다.
-
+            if(clientSocket != null){
+                try{
+                    clientSocket.close();
+                } catch(IOException e){
+                    throw new RuntimeException();
+                }
+            }
         }
     }
 }
