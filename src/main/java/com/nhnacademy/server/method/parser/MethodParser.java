@@ -12,6 +12,7 @@
 
 package com.nhnacademy.server.method.parser;
 
+import lombok.Getter;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Objects;
@@ -27,28 +28,30 @@ public class MethodParser {
          * - message "" or null 이면 null을 반환 합니다.
          * - 파싱한 결과는 MethodAndValue로 반환 합니다.
          */
-
+        if(message == null || message.isBlank()){
+            return null;
+        }
+        String[] s =message.split(" ");
+        if(s.length > 0){
+            if(s.length == 1){
+                return new MethodAndValue(s[0], "");
+            } else{
+                return new MethodAndValue(s[0], s[1]);
+            }
+        }
         return null;
     }
-
+    @Getter
     public static class MethodAndValue {
         private final String method;
         private final String value;
 
         public MethodAndValue(String method, String value) {
             // TODO#1-2 초기화 합니다.
-            this.method = null;
-            this.value = null;
+            this.method = method;
+            this.value = value;
         }
 
-        public String getMethod() {
-            // TODO#1-3 method 반환 하빈다.
-            return null;
-        }
 
-        public String getValue() {
-            // TODO#1-4 value 반환 하빈다.
-            return null;
-        }
     }
 }
