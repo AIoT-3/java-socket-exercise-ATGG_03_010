@@ -35,7 +35,7 @@ public class MessageServer implements Runnable {
         // TODO#1-2 port <0 이면 IllegalArgumentException이 발생 합니다.
         // [참고] 소켓 바인딩(bind) 과정에서 포트번호를 0으로 설정하면, 운영체제(OS)가 자동으로 비어 있는 포트 번호를 선택해 바인딩해줍니다.
         if(port < 0){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(); // 잘못된 인자 던질 때
         }
         // TODO#1-3 port를 초기화 합니다.
         this.port = port;
@@ -65,7 +65,7 @@ public class MessageServer implements Runnable {
                      * printWriter 객체를 생성할 때 autoFlush에 대한 설정이 있습니다.(아래 링크를 참조 합니다.)
                      * https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/
                      * PrintWriter.html
-                     */
+                     */ // BufferedOutputSt
                     PrintWriter clientOut = new PrintWriter(client.getOutputStream(), false)) {
                 // autoFlush true면 println("안녕") 하면 바로 보냄 false라면 clientOut.flush()라 명령해야 한번에 다 보냄
                 /*

@@ -67,12 +67,12 @@ public class MessageClient implements Runnable {
          * - 사용자의 입력을 standard / io를 통해서 받기 위해서 BufferedReader stdIn 를 초기화
          * 하세요(System.in를 사용 하세요)
          */
-        try (
-                PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream(), true); // 서버에 말 전달
+        try (   // 텍스트 형식 데이터 보내는데 좋아서 사용? 버퍼드 리더 쓰면 너무 버위 큼?
+                PrintWriter clientOut = new PrintWriter(new BufferedOutputStream(clientSocket.getOutputStream())); // 서버에 말 전달
                 // 내 컴퓨터에서 서버로 데이터를 보내는 통로
                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream())); // 서버 말 듣기
                 // 서버에서 내 컴퓨터로 데이터 받는 통로
-                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));) { // 터미널에 치는 글자 읽기
+                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) { // 터미널에 치는 글자 읽기
                 // 키보드랑 연결
             System.out.print("send-message:");
             String userMessage = null;

@@ -23,6 +23,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * MessageClient 클래스의 테스트 클래스입니다.
  *
@@ -54,7 +56,12 @@ class MessageClientTest {
         Assertions.assertAll(
         // TODO#2-9 serverAddress is null or serverPort <=0 IllegalArgumentException
         // 발생하는지 검증 합니다.
-
+                () -> assertThrows(IllegalArgumentException.class, () -> {
+            new MessageClient(null, 8888);
+        }),
+                () -> assertThrows(IllegalArgumentException.class, () -> {
+                    new MessageClient("localhost", -1);
+                })
         );
     }
 
@@ -65,7 +72,8 @@ class MessageClientTest {
     @DisplayName("instance of runnable")
     void instanceOfRunable() {
         // TODO#2-10 MessageClient의 instance가 runnable을 구현했는지 검증 합니다.
-
+        MessageClient m = new MessageClient("localhost", 8888);
+        assertTrue(m instanceof Runnable);
     }
 
     /**
@@ -89,7 +97,7 @@ class MessageClientTest {
         System.setOut(printStream);
 
         // TODO#2-11 MessageClient 객체를 생성하고 시작 합니다.
-        MessageClient messageClient = null;
+        MessageClient messageClient = new MessageClient("localhost", 8888);
 
         // 2초 sleep
         Thread.sleep(2000);
