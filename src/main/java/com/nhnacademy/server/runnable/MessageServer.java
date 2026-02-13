@@ -41,7 +41,7 @@ public class MessageServer implements Runnable {
         this.port = port;
 
         // TODO#1-4 port를 이용해서 serverSocket을 생성 합니다.
-        try{
+        try{ // 여기서 IOException 던지는 이유 서버를 여는거니까 변수 많이 발생하니까 처리 해줘야 오류 덜남?
             serverSocket = new ServerSocket(port);
         } catch(IOException e){
             throw new RuntimeException();

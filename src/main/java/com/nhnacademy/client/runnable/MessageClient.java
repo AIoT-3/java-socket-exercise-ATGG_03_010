@@ -22,7 +22,7 @@ import java.util.Objects;
 @Slf4j
 public class MessageClient implements Runnable {
     // default server address
-    private static final String DEFAULT_SERVER_ADDRESS = "localhost";
+    private static final String DEFAULT_SERVER_ADDRESS = "localhost"; // 이건 자신 컴퓨터 네트워크 주소
     // default server port
     private static final int DEFAULT_PORT = 8888;
 
@@ -103,7 +103,7 @@ public class MessageClient implements Runnable {
                 } catch(IOException e){
                     throw new RuntimeException();
                 }
-            }
+            } // 서버는 항상 열려 있어야함 클라이언트는 대화 끝나면 그냥 닫아버려도 됨
         }
     }
 }
