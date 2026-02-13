@@ -113,7 +113,7 @@ public class MessageClient implements Runnable {
 
             //TODO#2-8 observer를 관리하는 subject에 observer를 등록 합니다. eventType : EventType.SEND
             sendMessageAction = new SendMessageAction(printWriter);
-            Observer observer = new MessageSendObserver(sendMessageAction);
+            Observer observer = new MessageSendObserver(sendMessageAction); // 보내는애니까 send옵저버
             subject.register(EventType.SEND,observer);
 
         } catch (Exception e) {
