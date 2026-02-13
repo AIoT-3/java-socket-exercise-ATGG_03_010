@@ -77,7 +77,7 @@ public class MessageServer implements Runnable {
                     String sendMessage;
                     if (Objects.nonNull(response)) {
                         // TODO#1-12 methodAndValue.getValue() 이용해서 response를 실행 합니다.
-                        sendMessage = methodAndValue.getValue();
+                        sendMessage = response.execute(methodAndValue.getValue()); // value 반환하는 코드
                     } else {
                         // TODO#1-13 response가 null 이면 sendMessage를 "{echo} method not found" 로 설정 합니다.
                         sendMessage = String.format("{%s} method not found", methodAndValue.getMethod());
