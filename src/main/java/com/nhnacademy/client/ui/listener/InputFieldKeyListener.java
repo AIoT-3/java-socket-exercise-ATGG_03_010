@@ -36,7 +36,7 @@ public class InputFieldKeyListener implements KeyListener {
             messageClientForm.getInputField().setText("");
         }
     }
-
+    // \\s+ 하면 공백 스페이스 하나로 구분되는게 아닌 공백 통으로 구분해줌
     @Override
     public void keyReleased(KeyEvent e) {
 
