@@ -25,7 +25,7 @@ public class WhisperResponse implements Response {
     @Override
     public String getMethod() {
         //TODO#2-1 method = "whisper" 반환 합니다.
-        return "";
+        return "whisper";
     }
 
     @Override
@@ -34,9 +34,13 @@ public class WhisperResponse implements Response {
         //method는 whisper, value는 marco hello <-- 입니다.
 
         //TODO#2-2 로기인 되어있지 않다면 "login required!" 반환 합니다.
-
+        if(!Session.isLogin()){
+            return "login required!";
+        }
         //TODO#2-3 value null or "" 이면 "empty message!" 반환 합니다.
-
+        if(StringUtils.isEmpty(value)){
+            return "empty message!";
+        }
 
         /*TODO#2-4 value 형식이
             {clientId} {message} 아니라면 "empty message!" 반환 합니다.
@@ -46,12 +50,25 @@ public class WhisperResponse implements Response {
             - marco nice to meet you (O)
 
          */
-
-
+        String[] parts = value.split(" ", 2);
+        if(parts.length < 2){
+            return "empty message!";
+        }
+        String clientId = parts[0];
+        String message = parts[1];
         //TODO#2-4 value 가 marco hello 라면 marco아이디를 사용하는 cleint에게 hello message를 응답합니다.
-
+        Socket socket = MessageServer.getClientSocket(clientId);
+        if(socket != null){
+            try {
+                PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+                writer.println(message);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else{
+            return String.format("%s 를 찾을 수 없습니다!", clientId);
+        }
         //TODO#2-5 메시지 전송이 완료되면, "[whisper][marco]" hello 형태로 반환 합니다.
-
-        return "";
+        return String.format("[whisper][%s] %s", clientId, message);
     }
 }
