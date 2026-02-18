@@ -110,9 +110,9 @@ public class MessageClient implements Runnable {
         SendMessageAction sendMessageAction = null;
         try {
             //sendMessageAction은 송신 event 발생시 MessageSendObserver Observer에 의해서 실제 송신을 당당하는 객체 입니다.
-
+// 초기화 해주는 이유 필요한 매개 변수들 사용할 수 있게
             //TODO#2-8 observer를 관리하는 subject에 observer를 등록 합니다. eventType : EventType.SEND
-            sendMessageAction = new SendMessageAction(printWriter);
+            sendMessageAction = new SendMessageAction(printWriter); // send할 때 보내주는 도구 필요하니까 printWriter 줌?
             Observer observer = new MessageSendObserver(sendMessageAction); // 보내는애니까 send옵저버
             subject.register(EventType.SEND,observer);
 

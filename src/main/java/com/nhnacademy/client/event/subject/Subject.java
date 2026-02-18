@@ -24,6 +24,7 @@ public interface Subject {
     }
 
     default void receiveMessage(String message){
-        notifyObservers(EventType.RECV,message);
+        notifyObservers(EventType.RECV,message); // RECV에 해당하는 옵저버 뭐야? 라 물어보면서 메시지 전달
+        // RECV와 해당 옵저버의 이벤트 타입이 일치하는지 확인
     }
 }

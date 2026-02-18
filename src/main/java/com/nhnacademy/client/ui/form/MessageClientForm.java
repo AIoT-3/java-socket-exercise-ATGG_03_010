@@ -109,7 +109,7 @@ public class MessageClientForm {
     }
 
     private void configureEvent(){
-
+        // 이벤트들 초기화 해주는 것 사용하기 위해서
         /*TODO#3-4 sendButton : event, send button을 클릭시 발생하는 이벤트 핸들러를 등록 합니다.
             - event listener : SendButtonEventListener
          */
@@ -141,7 +141,7 @@ public class MessageClientForm {
             @Override
             public void run() {
                 //TODO#3-7 MessageClientForm를 생성 합니다.
-                new MessageClientForm(subject);
+                new MessageClientForm(subject); // 이벤트 리스너 초기화 해준다 생각?
             }
         });
     }
