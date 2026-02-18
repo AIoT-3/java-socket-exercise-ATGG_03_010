@@ -30,7 +30,7 @@ public class ResponseFactory {
         add(new EchoResponse());
         add(new LoginResponse());
 
-     */
+     */ // 이전에는 위에 예시처럼 새로운 기능 생길 때마다 등록해줘야했는데 아래처럼 간편히 추가 가능해짐
 
     private static final List<Response> responseList = new ArrayList<>();
     //maven-repository : https://mvnrepository.com/artifact/org.reflections/reflections
@@ -38,17 +38,18 @@ public class ResponseFactory {
     
     static {
         //TODO#2-1 "com.nhnacademy.server" 페키지를 기준으로 class를 scan 합니다.
-        Reflections reflections = new Reflections("do something");
+        Reflections reflections = new Reflections("com.nhnacademy.server"); // 이 패키지 아래에 있는 모든 파일 확인
         //TODO#2-2 reflections로 부터 Response.class를 구현한 subType을 조회 합니다.
-        Set<Class<? extends Response>> classes = null;
+        Set<Class<? extends Response>> classes = reflections.getSubTypesOf(Response.class);
+        // com.nhnacademy.server 에서 Response 가진 애들 찾아냄
 
-        for (Class<? extends Response> clazz : classes) {
+        for (Class<? extends Response> clazz : classes) { // 찾은 애들 리스트에 넣어줌
             try {
                 //TODO#2-3 getDeclaredConstructor().newInstance() method를 호출해서 인스턴스를 생성 합니다.
-                Response response = null;
+                Response response = clazz.getDeclaredConstructor().newInstance(); // new EchoResponse()와 같음
                 log.debug("response-factory init :  instance :{}", response.getClass().getName() );
                 //TODO#2-4 생성된 response instance를 responseList에 추가 합니다.
-
+                responseList.add(response);
             } catch (Exception e) {
                 e.printStackTrace();
             }
