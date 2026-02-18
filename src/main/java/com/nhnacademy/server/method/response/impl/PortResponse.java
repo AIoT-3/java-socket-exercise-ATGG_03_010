@@ -61,6 +61,40 @@ public class PortResponse implements Response {
 
         StringBuilder sb = new StringBuilder();
 
+        try{
+            Process process = Runtime.getRuntime().exec("lsof -n -i");
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))){
+                String line;
+
+                while ((line = reader.readLine()) != null){
+                    if (line.startsWith("COMMAND")){
+                        continue; // 헤더 건너뛰기
+                    }
+
+                    String[] values = line.split("\\s+");
+
+                    if(values.length < 9){
+                        continue; // 데이터 충분한지 확인해주는 안전장치
+                    }
+
+                    String p = values[7];
+                    String a = values[8];
+
+                    String result = p + " " + a;
+
+                    if(StringUtils.isEmpty(value)){
+                        sb.append(result).append("\n");
+                    } else {
+                        if(line.contains(value)){
+                            sb.append(result).append("\n");
+                        }
+                    }
+                }
+            }
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
+
         return sb.toString();
     }
 }
