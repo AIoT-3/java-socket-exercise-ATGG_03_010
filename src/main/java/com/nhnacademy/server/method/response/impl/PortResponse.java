@@ -61,17 +61,17 @@ public class PortResponse implements Response {
 
         StringBuilder sb = new StringBuilder();
 
-        try{
-            Process process = Runtime.getRuntime().exec("lsof -n -i");
+        try{ // "lsof -n -i" 이 명령어는 포트 번호를 서비스 이름으로 바꿔서 보여주는거라 숫자 포트를 찾고 싶어도 결과가 영어로 나오면 못찾는 문제 있음 그래서 뒤에 -P 붙여줘야함
+            Process process = Runtime.getRuntime().exec("lsof -n -i -P"); // 이러면 포트 번호 무조건 숫자로 보여줌
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))){
                 String line;
 
                 while ((line = reader.readLine()) != null){
-                    if (line.startsWith("COMMAND")){
-                        continue; // 헤더 건너뛰기
+                    if (line.contains("(LISTEN)")){
+                        continue; // lsof -i 명령어를 치면 모든 네트워크 활동이 다 나오는데 LISTEN 채팅 서버 포트만 빼고 나머지는 건너뛰기 해주는 코드
                     }
 
-                    String[] values = line.split("\\s+");
+                    String[] values = line.split("\\s+"); // 공백을 기준으로 데이터 나눠주는 코드
 
                     if(values.length < 9){
                         continue; // 데이터 충분한지 확인해주는 안전장치
@@ -83,10 +83,11 @@ public class PortResponse implements Response {
                     String result = p + " " + a;
 
                     if(StringUtils.isEmpty(value)){
-                        sb.append(result).append("\n");
-                    } else {
-                        if(line.contains(value)){
-                            sb.append(result).append("\n");
+                        // 검색어가 없다면 모든 포트 정보 담음
+                        sb.append(result).append(System.lineSeparator()); // 이렇게 작성하면 윈도우를 쓰던 맥을 쓰던 그거에 맞는 줄바꿈 기호 알아서 넣어줌
+                    } else { // 수정) 검색어가 있다면 포트 정보인 a 에서만 찾게 해줌 <- 기존에는 줄 전체에서 검색해서 오탐할 가능성 있었음
+                        if(a.contains(value)){
+                            sb.append(result).append(System.lineSeparator());
                         }
                     }
                 }
