@@ -16,6 +16,8 @@ import com.nhnacademy.client.event.action.MessageAction;
 import com.nhnacademy.client.event.observer.impl.MessageRecvObserver;
 import com.nhnacademy.client.ui.form.MessageClientForm;
 
+import javax.swing.*;
+
 public class RecvMessageAction implements MessageAction {
     private final MessageClientForm messageClientForm;
 
@@ -30,7 +32,11 @@ public class RecvMessageAction implements MessageAction {
             - messageClientForm.getMessageArea()에 message를 추가 합니다.
             - message 추가 후 개행 문자를 추가로 삽입 합니다.
          */
-        messageClientForm.getMessageArea().append(message);
-        messageClientForm.getMessageArea().append("\n");
+        SwingUtilities.invokeLater(() ->{
+            messageClientForm.getMessageArea().append(message);
+            messageClientForm.getMessageArea().append("\n");
+            // 이렇게 하면 저기만 동기화 됨 작업 대기열 생겨서 순차적으로 실행해줌 싱크로나이즈랑은 대기열이 있고 없고 차이
+        });
+
     }
 }
