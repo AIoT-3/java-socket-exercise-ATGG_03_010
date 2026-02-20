@@ -47,7 +47,7 @@ public class BroadCastResponse implements Response {
             if(socket != null){
                 try {
                     PrintWriter w = new PrintWriter(socket.getOutputStream()); // 소켓을 통해 데이터 보내는 통로
-                    w.println(value); // 매사자 족가
+                    w.println(value);
                     w.flush();
                     sendCount++; // 전송 성공했을때만 카운트 증가
                 } catch (IOException e) {
