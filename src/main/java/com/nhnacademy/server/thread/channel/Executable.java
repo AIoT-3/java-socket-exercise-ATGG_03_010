@@ -13,5 +13,5 @@
 package com.nhnacademy.server.thread.channel;
 
 public interface Executable {
-    void execute();
+    void execute(); // Runnable과 같음 바꿔서 써도 됨
 }
